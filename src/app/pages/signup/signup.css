@@ -1,0 +1,28 @@
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1bd13f, #bb21f3);
+}
+
+.signup-card {
+  width: 400px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 1rem;
+}
