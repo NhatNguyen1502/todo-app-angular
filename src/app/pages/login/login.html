@@ -1,0 +1,54 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput placeholder="Enter email" formControlName="email" type="email" />
+        @if (loginForm.controls.email.hasError('required')) {
+        <mat-error> Email is required </mat-error>
+        } @else if ( loginForm.controls.email.hasError('email')) {
+        <mat-error> Invalid email format </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword() ? 'password' : 'text'"
+          placeholder="Enter Password"
+          formControlName="password"
+        />
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+          <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (loginForm.controls.password.hasError('required')) {
+        <mat-error> Password is required </mat-error>
+        } @if (loginForm.controls.password.hasError('minlength') &&
+        !loginForm.controls.password.hasError('required')) {
+        <mat-error> Password must be at least 6 characters long </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Error -->
+      @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <!-- Submit -->
+      <button mat-raised-button color="primary" class="full-width" [disabled]="loading()">
+        @if (loading()) {
+        <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+        <span>Login</span>
+        }
+      </button>
+    </form>
+
+    <p class="signup-link">Create new account? <a routerLink="/signup">Sign up</a></p>
+  </mat-card>
+</div>
