@@ -1,0 +1,36 @@
+<header
+  class="flex justify-between items-center px-6 py-3 bg-white shadow-sm border-b border-gray-200"
+>
+  <!-- Logo -->
+  <div class="flex items-center space-x-2 cursor-pointer select-none" (click)="goHome()">
+    <mat-icon class="text-blue-600">check_circle</mat-icon>
+    <span class="text-lg font-semibold text-gray-800">TodoApp</span>
+  </div>
+
+  <!-- User section -->
+  <div class="relative">
+    <button
+      class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition-colors"
+      (click)="toggleMenu()"
+    >
+      <mat-icon>account_circle</mat-icon>
+      <span class="font-medium">{{ user().email || 'User' }}</span>
+      <mat-icon class="text-sm">expand_more</mat-icon>
+    </button>
+
+    <!-- Dropdown -->
+    @if (isMenuOpen()) {
+
+    <div
+      class="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden z-50 animate-fadeIn"
+    >
+      <button
+        (click)="logout()"
+        class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-50"
+      >
+        Logout
+      </button>
+    </div>
+    }
+  </div>
+</header>

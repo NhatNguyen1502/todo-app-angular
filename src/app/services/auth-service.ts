@@ -33,7 +33,7 @@ export class AuthService {
       console.log(data);
     }
     this.isLoggedIn.set(true);
-    this.router.navigate(['/todo']);
+    this.router.navigate(['/home']);
   }
 
   async signup(email: string, password: string) {
