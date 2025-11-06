@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Todo } from './todo';
+import { TodoDialog } from './todo-dialog';
 
-describe('Todo', () => {
-  let component: Todo;
-  let fixture: ComponentFixture<Todo>;
+describe('TodoDialog', () => {
+  let component: TodoDialog;
+  let fixture: ComponentFixture<TodoDialog>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Todo]
+      imports: [TodoDialog]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Todo);
+    fixture = TestBed.createComponent(TodoDialog);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

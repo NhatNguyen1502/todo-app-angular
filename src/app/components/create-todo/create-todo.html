@@ -1,0 +1,65 @@
+<div class="flex justify-center mt-8">
+  @if (!createTodoForm.touched && !isLoading) {
+  <button
+    (click)="createTodoForm.markAsTouched()"
+    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg shadow transition"
+  >
+    + Create Todo
+  </button>
+  }
+
+  <!-- Loading -->
+  @if (isLoading) {
+  <div class="flex items-center gap-2 text-blue-600">
+    <span class="loading loading-spinner loading-sm"></span>
+    <span>Creating...</span>
+  </div>
+  }
+</div>
+<!-- Create todo form -->
+@if (createTodoForm.touched) {
+<div class="flex justify-center mt-6">
+  <mat-card class="w-full max-w-md p-6 shadow-xl rounded-2xl">
+    <h2 class="text-xl font-semibold mb-4 text-gray-800">New Todo</h2>
+
+    <form [formGroup]="createTodoForm" (ngSubmit)="add()" class="space-y-4">
+      <!-- Title -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="Enter title" />
+        @if (createTodoForm.controls.title.errors?.['required']) {
+          <mat-error>
+            Title is required
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Description</mat-label>
+        <input matInput formControlName="description" placeholder="Enter at least 6 characters" />
+        @if (createTodoForm.controls.description.errors?.['minlength']){
+          <mat-error>
+            Description must be at least 6 characters
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-3 mt-6">
+        <button
+          type="button"
+          (click)="createTodoForm.reset()"
+          class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition"
+        ></button>
+      </div></form
+  ></mat-card>
+</div>
+}
