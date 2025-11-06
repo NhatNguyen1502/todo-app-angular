@@ -1,0 +1,20 @@
+<mat-card class="todo-list-container">
+  <!-- Placeholder Add -->
+  <div class="add-item" (click)="openCreateDialog()">
+    <mat-icon class="add-icon">add_circle_outline</mat-icon>
+    <span class="add-text">Add new todo</span>
+  </div>
+  
+  <!-- Todo Items -->
+   <div class="todo-scroll">
+     <mat-list>
+       @if (todos$ | async; as todos) {
+         @for (todo of todos; track todo.id) {
+           <app-todo-item [todo]="todo" (refresh)="refresh()"></app-todo-item>
+         }
+       } @else {
+         <div class="loading">Loading...</div>
+       }
+     </mat-list>
+   </div>
+</mat-card>

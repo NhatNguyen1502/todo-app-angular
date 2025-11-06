@@ -11,7 +11,7 @@ export const loginGuard: CanActivateFn = async () => {
   const isLoggedIn = !!data.session || auth.getIsLoggedIn();
 
   if (isLoggedIn) {
-    router.navigate(['/todo']);
+    router.navigate(['/home']);
     return false;
   }
 
